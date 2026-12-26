@@ -2,7 +2,7 @@
 name: run
 description: Kiln's own next step once the vision is agreed - starts or resumes the build and tells its story. Used only inside a /kiln conversation.
 user-invocable: false
-allowed-tools: Read, Bash(bash "${CLAUDE_PLUGIN_ROOT}/hooks/gate.sh"), Edit(.kiln/**), Bash(claude agents --json), Bash(claude stop *), Bash(pgrep -af *), Bash(perl "${CLAUDE_PLUGIN_ROOT}/viewer.pl" kiln)
+allowed-tools: Read, Bash(bash "${CLAUDE_PLUGIN_ROOT}/hooks/gate.sh"), Edit(.kiln/**), Bash(printenv HC_TERMINAL_ID), Bash(claude agents --json), Bash(claude stop *), Bash(pgrep -af *), Bash(perl "${CLAUDE_PLUGIN_ROOT}/viewer.pl" kiln)
 ---
 
 # The run
@@ -29,14 +29,14 @@ allowed-tools: Read, Bash(bash "${CLAUDE_PLUGIN_ROOT}/hooks/gate.sh"), Edit(.kil
    If auto never appears, their model or settings may not offer it. Suggest another model with `/model`, or manual mode and their own answers.
    If you still cannot tell after their reply, ask what the bottom line says.
 
-3. In Herdr (`printenv` gave an id): `perl "${CLAUDE_PLUGIN_ROOT}/viewer.pl" kiln`. If it answers `in view`, the status says `Herdr: yes`,
-   otherwise `Herdr: no`.
+3. Herdr: `printenv HC_TERMINAL_ID`, only if this conversation has not asked yet; after the left arrow it can give another terminal's. No id: the status says
+   `Herdr: no`. An id: the status says `Herdr: <id>`, over whatever an earlier session left there. Then `perl "${CLAUDE_PLUGIN_ROOT}/viewer.pl" kiln`. If it does not answer `in view`, the status says `Herdr: no`.
 4. Before the first task, write `.kiln/crew.md` from the person’s choice, seats and available families: a line,
    builder first, such as `Crew: claude gpt antigravity`. With only Claude, `Crew: claude alone because <why>`.
    Only you change it, when a choice or availability changes. Below it, anew each time you start a coordinator: `Session: ${CLAUDE_SESSION_ID}`. Tell the coordinator. Keep one builder family for the run. If it drops out, ask before handing the work to a different family.
 5. Start the agent `kiln:coordinator` in the background, with only the project's absolute path as its message. Give it no name and keep its id.
    When all promises are put off, start it for the handover and leave the agreed page as it stands.
-   Tell them, in a few lines: what will be built, or that only the handover remains; that they can talk to you at any time; with `Herdr: yes`, that each worker opens
+   Tell them, in a few lines: what will be built, or that only the handover remains; that they can talk to you at any time; with a terminal after `Herdr:`, that each worker opens
    his own pane in a tab for his step; otherwise, in one line, how to look in: "↓, pick the coordinator or *Run the Kiln build*, Enter; the last line
    on the screen says the way back. Not x, and no Esc while you watch somebody work: they can stop it."
 6. End your turn. Do not wait or look.

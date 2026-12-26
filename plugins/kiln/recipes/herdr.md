@@ -1,6 +1,6 @@
 # Herdr: a pane for each worker
 
-When the status says `Herdr: yes`, put each worker in view as soon as the call or agent starts.
+When the status names a terminal after `Herdr:`, put each worker in view as soon as the call or agent starts.
 
 ```bash
 perl "PLUGIN/viewer.pl" build "Claude builds: the balance after each cost" FILE

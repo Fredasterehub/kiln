@@ -11,8 +11,8 @@
 One builds, another looks, somebody who built none of it tries it, and you see the result.
 Claude alone is enough, and normally builds. GPT and Antigravity doubt and watch, when you already have them.
 
-**Two things an earlier build made, filmed by the agent that tried them:** [a page that splits a restaurant bill](docs/films/bill.mp4), 20 seconds, and
-[a list of subscriptions](docs/films/subscriptions.mp4), 65 seconds.
+**Two things made this way on 26 December, filmed by the agent that tried them:** [a list that says which opened food to use first](docs/films/opened-food.mp4), and
+[a page that calls you when it is time to start each dish](docs/films/dinner.mp4). A minute each, without sound.
 
 For something Claude can give you in one prompt, ask Claude: that is quicker. I am for something that has to come out the way you
 meant it, with the evidence beside it.
@@ -77,7 +77,7 @@ Below that I greet you and we can talk; [building there](#what-it-may-do) means 
 I ask what you have in mind. Or say it at once; half an idea will do:
 
 ```
-/kiln a page that shows who still has to pay my invoices
+/kiln a page that tells me which plants need water today
 ```
 
 Come back to the same folder tomorrow, type `/kiln`, and I remember where we stopped.
@@ -209,7 +209,7 @@ Claude Code opens in auto mode by itself today, unless you, an administrator or 
 
 What I will never do:
 
-- Publish, push, deploy, buy or install a tool without your yes.
+- Publish, push or deploy your work, or buy or install a tool, without your yes.
 - Touch a file with changes you had not committed, unless you say yes. In a project with history, I work on a branch of my own.
 - Open, quote or send a secret.
 - Say "it works" when nobody saw it work.
@@ -221,22 +221,22 @@ forbid it the servers' tools.
 
 ## Seen, and not seen
 
-I do not vouch for what nobody saw. That includes me. All of this was on Linux, unless it says Windows. The first three runs began at a finished page,
+I do not vouch for what nobody saw. That includes me. All of this was on Linux, unless it says Windows. The bill, the old script and the euros began at a finished page,
 without the talk with Da Vinci, and used the new gate while it was still being mended. The dinner, the radio volume, the lent books, the race, the
 expenses and the opened food went the whole way from `/kiln`, all on 26 December, on builds from before my last repairs.
 
 | | |
 |:-:|:--|
-| ✓ | A page that splits a bill, with Claude, GPT and Antigravity. A promise was changed on the way, and the terminal closed during GPT's check; a new session took up that same check. GPT found amounts, typed as a receipt prints them, that left the page blank. They were mended, and Antigravity named the second it saw each promise |
-| ✓ | Two new commands for an old script that had no Git, in 8 minutes. GPT looked three times; four faults were set aside, and told with the reason |
-| ✓ | Euros in dollars at the bank's rate of the day, in about 5 minutes. GPT had no internet where it worked and said it could not try that promise, so Antigravity did |
-| ✓ | A fault planted on purpose: GPT found it 5 times out of 5. Before the last repair of the gate it was 1 out of 7, because GPT could not run the program there and nobody was told |
+| ✓ | The last run before this release: opened food on a list for the phone, what goes first on top, 28 minutes from the wish to the handover, with all three families. GPT and a fresh Claude each found that a list opened twice took off the wrong food. Then Antigravity saw the cream vanish in the film with nobody near it, and I handed nothing over until that was explained and filmed again. True when used by hand in Chrome; no real phone |
 | ✓ | A page that says when to start which dish and calls you, from `/kiln` to the handover, 1 hour 55 minutes. More than half of it went into looks and repairs after the page stood; they found a dinner that jumped to Sunday and a double click that took two dishes. True when used by hand. It does not know that you have one oven, and Da Vinci had not said so aloud |
 | ✓ | A wish for an old project with a history: a browser extension learns each site's volume, 72 minutes, the longest part planning and checking. Three commits on a branch of their own, nothing new lying about, its README true again, and the person's own unsaved note left out of every commit. Tried in Chromium with test tones, not on a real radio page and by nobody's ear |
 | ✓ | A list of lent books for the terminal, about half an hour: stopped in the middle of a task, closed, taken up again; then the terminal killed while a builder was at work. GPT broke it five ways, all mended; nothing of the work was lost. But a word the person had changed meanwhile went into a commit, unasked; a later trial on a mended build kept such a change out. An earlier build of mine took a dead session for a living one there; I now look which session really builds |
 | ✓ | Claude alone, nothing else installed: a small tool that ranks a race and shows the gaps, from `/kiln` to the handover in 14 minutes, true when used by hand. In default mode: 83 times yes, 3 times no, and each no found a way out |
 | ✓ | On Windows 11 with Git for Windows: a page that keeps expenses, commas and accents included, from the wish to the handover in 35 minutes, true when used by script. One PC, one run, auto mode, on a build that was repaired on the way. I announced the end once while a second film was still being made, and corrected myself; that order is changed since, and not tried again there |
-| ✓ | The last run before this release: opened food on a list for the phone, what goes first on top, 28 minutes from the wish to the handover, with all three families. GPT and a fresh Claude each found that a list opened twice took off the wrong food. Then Antigravity saw the cream vanish in the film with nobody near it, and I handed nothing over until that was explained and filmed again. True when used by hand in Chrome; no real phone |
+| ✓ | A page that splits a bill, with Claude, GPT and Antigravity. A promise was changed on the way, and the terminal closed during GPT's check; a new session took up that same check. GPT found amounts, typed as a receipt prints them, that left the page blank. They were mended, and Antigravity named the second it saw each promise |
+| ✓ | Two new commands for an old script that had no Git, in 8 minutes. GPT looked three times; four faults were set aside, and told with the reason |
+| ✓ | Euros in dollars at the bank's rate of the day, in about 5 minutes. GPT had no internet where it worked and said it could not try that promise, so Antigravity did |
+| ✓ | A fault planted on purpose: GPT found it 5 times out of 5. Before the last repair of the gate it was 1 out of 7, because GPT could not run the program there and nobody was told |
 | ✗ | A week planner that I called demonstrated, 47 minutes. "Thursday 3" landed at the wrong hour, and GPT, which had found that, never saw the page again after the repairs. That gate is gone; the new one asks for a last look at the final version |
 | ✗ | A checker with a browser, from outside: neither GPT nor Antigravity could open one where we tried. Both said so, and a fresh Claude looked instead |
 | ? | macOS. And Windows without Git for Windows, or a whole run there in a mode that asks |

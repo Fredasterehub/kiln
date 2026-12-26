@@ -207,8 +207,12 @@ sub hc {
 
 sub launch {
   my ($tab, $title, $path, $job) = @_;
-  my $id = $ENV{HC_TERMINAL_ID} or return;
-  my $labels = (hc('get', $id) || {})->{labels} || {};
+  # The status keeps the id of Kiln's own terminal. After the left arrow, Claude Code's background service can carry another's.
+  my ($id) = text_file('.kiln/status.md') =~ /^Herdr:\s*(t\w+)\s*$/m or return;
+  $ENV{HC_TERMINAL_ID} = $id;
+  my $own = hc('get', $id) || {};
+  return unless ($own->{state} // '') eq 'live';
+  my $labels = $own->{labels} || {};
   my $space = $labels->{'herdr.space'} or return;
   my $step = "kiln-$id-$tab";
   my ($pane, @command) = ($step);

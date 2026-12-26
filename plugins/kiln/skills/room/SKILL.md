@@ -45,8 +45,9 @@ claude --bg --agent kiln:facilitator --name "Da Vinci PROJECT" --permission-mode
 
 3. Add the id it prints to the status as `Room: <id>`, then invite them, with nothing after it. If it could not start, the invitation is: open a
    second terminal in this folder and type `claude --agent kiln:facilitator --permission-mode MODE --plugin-dir "${CLAUDE_PLUGIN_ROOT}"`.
-4. **In Herdr** (`hc` was found and `printenv` gave an id), each time before you invite them: `perl "${CLAUDE_PLUGIN_ROOT}/viewer.pl" room <id>`.
-   If it answers `in view`, the status says `Herdr: yes`, and the invitation gets one more line: he is also in his own Herdr tab in this window. Otherwise `Herdr: no`. The line below stays.
+4. **In Herdr** (`hc` was found and `printenv` gave an id), each time before you invite them: the status says `Herdr: <id>`, the one `printenv` gave when this conversation
+   began; after the left arrow it can give another terminal's. Then `perl "${CLAUDE_PLUGIN_ROOT}/viewer.pl" room <id>`.
+   If it answers `in view`, the invitation gets one more line: he is also in his own Herdr tab in this window. Otherwise the status says `Herdr: no`. The line below stays.
 
 ## The invitation
 

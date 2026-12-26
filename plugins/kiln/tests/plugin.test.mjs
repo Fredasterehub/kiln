@@ -215,25 +215,28 @@ test('a Claude worker taken up again is at work until he files', () => {
 });
 
 test('Herdr opens each worker in its step and uses native story and room commands', () => {
-  const dir = project({});
+  const dir = project({ 'status.md': 'Herdr: t4f\n' });
   const log = join(dir, 'launch');
   writeFileSync(join(dir, 'hc'), `#!/bin/sh
 case "$1" in
   get)
-    if [ "$2" = t1 ]; then
-      printf '%s\\n' '{"labels":{"herdr.space":"s","herdr.tab":"home"}}'
-    elif [ "$2" = kiln-t1-kiln ]; then
+    if [ "$2" = t4f ]; then
+      printf '%s\\n' '{"state":"live","labels":{"herdr.space":"s","herdr.tab":"home"}}'
+    elif [ "$2" = t3 ]; then
+      printf '%s\\n' '{"state":"finished","labels":{"herdr.space":"s","herdr.tab":"home"}}'
+    elif [ "$2" = kiln-t4f-kiln ]; then
       printf '%s\\n' '{"state":"live"}'
     fi;;
   run)
+    [ "$HC_TERMINAL_ID" = t4f ] || exit 1
     printf '%s\\0' "$@" >> "${log}"
-    [ "$6" != kiln-t1-kiln ];;
+    [ "$6" != kiln-t4f-kiln ];;
 esac
 `, { mode: 0o755 });
   const open = (...args) => {
     writeFileSync(log, '');
     const result = spawnSync('perl', [viewer, ...args], {
-      cwd: dir, encoding: 'utf8', env: { ...process.env, HC_TERMINAL_ID: 't1', PATH: `${dir}:${process.env.PATH}` },
+      cwd: dir, encoding: 'utf8', env: { ...process.env, HC_TERMINAL_ID: 't9', PATH: `${dir}:${process.env.PATH}` },
     });
     assert.equal(result.status, 0);
     const argv = readFileSync(log, 'utf8').split('\0').slice(0, -1);
@@ -247,7 +250,7 @@ esac
   assert.match(first.name, /^claude-builds-a-note-/);
   assert.notEqual(first.name, open('build', 'Claude builds: a note', '/another file.output').name);
   assert.match(open('build', 'Строит: заметку', '/a file.output').name, /^[a-z0-9]/);
-  assert.deepEqual(first.labels, ['herdr.space=s', 'herdr.tab=kiln-t1-build']);
+  assert.deepEqual(first.labels, ['herdr.space=s', 'herdr.tab=kiln-t4f-build']);
   assert.deepEqual(second.labels, first.labels);
   assert.deepEqual(second.command.slice(2), ['--show', 'GPT checks: a note', '.kiln/calls/look.jsonl', 'check']);
   assert.deepEqual(first.command.slice(-1), ['/a file.output']);
@@ -257,6 +260,13 @@ esac
   const room = open('room', 'room1');
   assert.deepEqual(room.command, ['claude', 'attach', 'room1']);
   assert.ok(!existsSync(join(dir, '.kiln/views')));
+  // Without its own live terminal nothing opens, least of all in another's window.
+  for (const herdr of ['no', 't2', 't3']) {
+    writeFileSync(join(dir, '.kiln/status.md'), `Herdr: ${herdr}\n`);
+    writeFileSync(log, '');
+    const { stdout } = spawnSync('perl', [viewer, 'kiln'], { cwd: dir, encoding: 'utf8', env: { ...process.env, HC_TERMINAL_ID: 't1', PATH: `${dir}:${process.env.PATH}` } });
+    assert.deepEqual([stdout, readFileSync(log, 'utf8')], ['', ''], herdr);
+  }
 });
 
 test('every plugin file a page names exists', () => {
