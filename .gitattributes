@@ -1,0 +1,2 @@
+# A Windows checkout must not turn the shell scripts into CRLF.
+*.sh text eol=lf

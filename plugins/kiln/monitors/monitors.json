@@ -1,0 +1,4 @@
+[
+  { "name": "story", "description": "Kiln's story", "when": "on-skill-invoke:kiln:run",
+    "command": "tail -n 0 -F .kiln/story.md 2>/dev/null | grep --line-buffered -E '^[0-9:]+ (step|task|review|failure|recut|milestone|promise|note): '" }
+]
