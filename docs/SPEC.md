@@ -1,7 +1,7 @@
 # Kiln: the spec
 
 The one contract for this version. Builders work from it; when it and the code disagree, one of them is a defect.
-Status: 3.3.1, alpha. Built and tried on Linux; one whole run on Windows with Git for Windows, on a build shortly before this one; macOS untried. What was measured is in LESSONS.md and below.
+Status: 3.3.2, alpha. Built and tried on Linux; one whole run on Windows with Git for Windows, on a build shortly before this one; macOS untried. What was measured is in LESSONS.md and below.
 
 ## What Kiln is
 
@@ -70,7 +70,7 @@ The shape, the tasks, the few public places where behaviour is checked, and what
 - A test stands only where the plan or brief says, is seen to fail first, and takes what it expects from the promise, not from the code.
 - The commit names the task's own files. A file the person had already changed belongs to them: Kiln asks before a task touches it, commits only what they agreed to, and from then on the file counts as product.
 - **Another family checks what is delivered:** the whole milestone; and a part that carries harm by itself, before anything is built on it.
-- **A finding counts when a run shows it breaks a promise or does harm.** Reviews and replies form one history. The finder retries
+- **A finding counts when a run shows it breaks a promise in this person's ordinary use, or loses work or does harm, however rare.** Any other fault is told in the handover, and the person may ask for it. Reviews and replies form one history. The finder retries
   the repair unless unavailable or from the family that made it. Then an independent checker can take over. With only Claude, a fresh
   Claude checks. The follow-up covers open findings, nearby effects and the reasons to set any aside. Tell the person both outcomes.
 - A fix that fails again means the brief or the plan is wrong. Kiln recuts it instead of pushing harder.

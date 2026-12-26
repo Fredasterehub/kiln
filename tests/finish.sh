@@ -205,6 +205,74 @@ cp .kiln/{crew,vision}.md "$scratch/recheck/.kiln/"
     expect "$(run)" 'demonstrated'
 )
 
+# The first full look may carry a finding of the plan along. A later look at a repair is no full look.
+mkdir -p "$scratch/carried/.kiln"
+cp .kiln/{crew,vision}.md "$scratch/carried/.kiln/"
+(
+    cd "$scratch/carried"
+    echo Product > app
+    run release app
+    printf '### M1. Greeting\n' > .kiln/plan.md
+    run open shape checker claude plan
+    file shape '{"ran":"The plan, by hand.","found":[{"kind":"promise","target":"P1","cases":["Read it."],"observation":"It greets nobody."}],"tried":[],"untried":[]}'
+    run open repair checker claude M1 shape-1 P1
+    file repair '{"ran":"The greeting command.","found":[],"tried":[{"finding":"shape-1","result":"retried","cases":["held"],"reason":"It greets."}],"untried":[]}'
+    run open proof prover claude
+    capture P1
+    capture P10
+    file proof '{"directions":"Run it.","outcomes":[{"promise":"P1","result":"shown","observation":"Hello."},{"promise":"P10","result":"shown","observation":"The name survived."}]}'
+    expect "$(run)" 'No checker tried P10.'
+    run open first checker claude M1 P10
+    file first '{"ran":"A second run.","found":[{"kind":"promise","target":"P10","cases":["Run it twice."],"observation":"The name is gone."}],"tried":[],"untried":[]}'
+    expect "$(run)" 'The finding first-1 still needs an answer.'
+    echo Mended >> app
+    run open again checker claude M1 first-1
+    file again '{"ran":"A second run.","found":[],"tried":[{"finding":"first-1","result":"retried","cases":["held"],"reason":"The name stays."}],"untried":[]}'
+    run open proof-2 prover claude
+    capture P1
+    capture P10
+    file proof-2 '{"directions":"Run it.","outcomes":[{"promise":"P1","result":"shown","observation":"Hello."},{"promise":"P10","result":"shown","observation":"The name survived."}]}'
+    [[ $(run) == demonstrated* ]]
+)
+
+# A finding of the plan that broke on the product belongs to that version: it closes with a change, and its replay is no full look.
+mkdir -p "$scratch/broken/.kiln"
+cp .kiln/{crew,vision}.md "$scratch/broken/.kiln/"
+(
+    cd "$scratch/broken"
+    echo Product > app
+    run release app
+    printf '### M1. Greeting\n' > .kiln/plan.md
+    run open shape checker claude plan
+    file shape '{"ran":"The plan, by hand.","found":[{"kind":"promise","target":"P1","cases":["Read it."],"observation":"It greets nobody."}],"tried":[],"untried":[]}'
+    retry() { printf '{"ran":"The greeting command.","found":[],"tried":[{"finding":"shape-1","result":"retried","cases":["%s"],"reason":"As seen."}],"untried":[]}' "$1"; }
+    run open refused checker claude M1 shape-1 P1
+    file refused "$(retry not_tried)"
+    run open first checker claude M1 shape-1 P1
+    file first "$(retry broke)"
+    run open lucky checker claude M1 shape-1
+    reject_file lucky 'product stayed the same' "$(retry held)"
+    # 3.3.1 took such an answer and listed the finding as closed. Its ledger does not make that true.
+    cp .kiln/facts.json .kiln/kept.json
+    perl -MJSON::PP -0777 -i -ne 'my $facts = decode_json($_); my $look = decode_json(encode_json($facts->{answers}[-1]));
+        @$look{qw(name closed)} = ("old", ["shape-1"]); $look->{answer}{tried}[0]{cases} = ["held"];
+        push @{$facts->{answers}}, $look; print encode_json($facts)' .kiln/facts.json
+    expect "$(refused open other checker claude M1 shape-1 shape-1)" 'no unassigned open finding'
+    run open still-open checker claude M1 shape-1
+    mv .kiln/kept.json .kiln/facts.json
+    echo Mended >> app
+    run open mended checker claude M1 shape-1
+    file mended "$(retry held)"
+    run open proof prover claude
+    capture P1
+    capture P10
+    file proof '{"directions":"Run it.","outcomes":[{"promise":"P1","result":"shown","observation":"Hello."},{"promise":"P10","result":"shown","observation":"The name survived."}]}'
+    expect "$(run)" 'No checker tried P10.'
+    run open ten checker claude M1 P10
+    file ten "$clean"
+    [[ $(run) == demonstrated* ]]
+)
+
 # Two checks may share a milestone. Each covers only the promises it was given.
 mkdir -p "$scratch/shared/.kiln"
 cp .kiln/{crew,vision}.md "$scratch/shared/.kiln/"

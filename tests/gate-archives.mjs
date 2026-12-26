@@ -219,7 +219,8 @@ try {
         reason: seen.get(id) || 'The archived second look did not report that this finding held.',
       }));
       review('second', { found: [], tried }, tried.map((result) => result.finding));
-      assert.equal(facts().answers.at(-1).closed.length, closed);
+      const settled = facts().answers.at(-1).answer.tried.filter(({ result, cases }) => result === 'set_aside' || cases.every((one) => one === 'held'));
+      assert.equal(settled.length, closed);
     });
   }
 

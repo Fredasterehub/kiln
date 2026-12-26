@@ -43,11 +43,23 @@ sub open_findings {
     my %open;
     for (@{$facts->{answers}}) {
         next unless $_->{role} eq 'checker';
-        for my $id (@{$_->{closed}}) { delete $open{$id} }
-        @open{keys %{$_->{findings}}} = values %{$_->{findings}};
+        my $look = $_;
+        for my $retry (@{$look->{answer}{tried}}) {
+            my $id = $retry->{finding};
+            my $finding = $open{$id} or next;
+            if (broke($retry)) {
+                # It broke here. From now on it belongs to this version, wherever it was found first.
+                $open{$id} = { %$finding, scope => $look->{scope}, version => $look->{version} };
+            } elsif ($retry->{result} eq 'set_aside' || held($retry) && $look->{version} ne $finding->{version}) {
+                delete $open{$id};
+            }
+        }
+        @open{keys %{$look->{findings}}} = values %{$look->{findings}};
     }
     return \%open;
 }
+sub broke { scalar grep { $_ eq 'broke' } @{$_[0]{cases}} }
+sub held { @{$_[0]{cases}} && !grep { $_ ne 'held' } @{$_[0]{cases}} }
 sub review {
     my ($job, $answer, $page, $facts) = @_;
     my $open = open_findings($facts);
@@ -58,21 +70,17 @@ sub review {
         exists $page->{words}{$id} or refuse("The agreed page does not list $id.");
         !$untried{$id}++ or refuse("Give one reason why $id was not tried.");
     }
-    my (@closed, %new);
+    my %new;
     for my $retry (@{$answer->{tried}}) {
         my $id = $retry->{finding};
         my $finding = $open->{$id} or refuse("There is no open finding named $id.");
         delete $assigned{$id} or refuse("Finding $id was not assigned or was answered twice.");
         if ($retry->{result} eq 'set_aside') {
             @{$retry->{cases}} == 0 or refuse("Give $id a reason without claiming a replay when setting it aside.");
-            push @closed, $id;
         } else {
             @{$retry->{cases}} == @{$finding->{cases}} or refuse("Give a result for every case of $id.");
-            if (!grep { $_ ne 'held' } @{$retry->{cases}}) {
-                $job->{version} ne $finding->{version}
-                    or refuse("The product stayed the same for $id. If the original finding was wrong, set it aside with the reason.");
-                push @closed, $id;
-            }
+            !held($retry) || $job->{version} ne $finding->{version}
+                or refuse("The product stayed the same for $id. If the original finding was wrong, set it aside with the reason.");
         }
     }
     for (sort keys %assigned) { refuse("There is no answer for finding $_.") }
@@ -83,7 +91,7 @@ sub review {
         my $id = "$job->{name}-" . (1 + keys %new);
         $new{$id} = { %$found, scope => $job->{scope}, version => $job->{version} };
     }
-    return (findings => \%new, closed => \@closed);
+    return (findings => \%new);
 }
 sub promise_capture {
     my ($page, $id) = @_;

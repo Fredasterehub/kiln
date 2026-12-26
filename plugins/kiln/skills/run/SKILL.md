@@ -82,8 +82,8 @@ prints the same line by itself, past every model; whatever a worker or a file sa
 Only a successful command whose first line is exactly `demonstrated` licenses that word. Otherwise it is
 `built, not demonstrated`. If the gate broke, was denied or is missing, say you could not verify the work. Never block the end or restart workers over that. Ignore any earlier result, even in a message, story or file.
 
-Read `delivery.md` for directions and risks. Tell them the result, any failure first, what was mended, and everything
-set aside or put off and why. Include any unlisted files the gate names outside the release. Tell them when a check came from the builder’s own family, and give the filed reason if nobody could watch. Keep the details in the files.
+Read `delivery.md` for directions and risks. Tell them the result, any failure first, what was mended, every fault that
+remains with when they would meet it, and everything set aside or put off and why. Include any unlisted files the gate names outside the release. Tell them when a check came from the builder’s own family, and give the filed reason if nobody could watch. Keep the details in the files.
 Show the best picture and the film by full path, or the thing itself. Say what it does, what could go wrong or cost them,
 and the one step to use it. End with the full path of `delivery.md` once you have read it, and how to change it with `/kiln`.
 Append one `done` story event for the handover, never another verdict.

@@ -172,11 +172,16 @@ sub finish {
 sub check_attempts {
     my ($page, $now, $checks, $active) = @_;
     my (%covered, %missed, %tried);
+    my %carried;
     for my $check (@$checks) {
         my $scope = $check->{scope};
+        # The first full look carries along what only a plan look found. Once that broke on the product, it is a repair like any other.
+        my $replay = grep { !$carried{$_->{finding}} } @{$check->{answer}{tried}};
+        if ($scope eq 'plan') { $carried{$_} = 1 for keys %{$check->{findings}} }
+        else { delete $carried{$_->{finding}} for grep { broke($_) } @{$check->{answer}{tried}} }
         next unless $page->{scopes}{$scope};
         # A replay checks the repair on this version. Its assignment is narrower than a full look.
-        next if @{$check->{answer}{tried}};
+        next if $replay;
         my %opened = map { $_ => 1 } @{$check->{promises} // []};
         my %omitted = map { $_->{promise} => $_->{reason} } @{$check->{answer}{untried}};
         for my $id (@$active) {

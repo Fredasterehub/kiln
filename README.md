@@ -24,7 +24,7 @@ meant it, with the evidence beside it.
 </p>
 
 <p align="center">
-  <strong>Status: yellow. 3.3.1, alpha.</strong> It works, with rough edges. Made for Claude Code's auto mode. <a href="#seen-and-not-seen">What was seen working, and what was not.</a>
+  <strong>Status: yellow. 3.3.2, alpha.</strong> It works, with rough edges. Made for Claude Code's auto mode. <a href="#seen-and-not-seen">What was seen working, and what was not.</a>
 </p>
 
 <p align="center">
@@ -88,7 +88,7 @@ If Codex or Antigravity is installed and signed in, I use it, and it reads your 
 A Claude subscription is best: a run is many agents at work, and how much of it one uses, I cannot see. If yours is billed by use, or I cannot
 tell, I say so once, before I build.
 
-<sub>Update: `claude plugin update kiln@kiln`, then restart Claude Code. Coming from 3.2.2: [read this first](docs/RELEASE-3.3.1.md). Remove: `claude plugin uninstall kiln@kiln`.</sub>
+<sub>Update: `claude plugin update kiln@kiln`, then restart Claude Code. What is new: [3.3.2](docs/RELEASE-3.3.2.md). Coming from 3.2.2: [read this first](docs/RELEASE-3.3.1.md). Remove: `claude plugin uninstall kiln@kiln`.</sub>
 
 ## What happens then
 
@@ -101,7 +101,8 @@ plan first. Then come back to me and say you are ready; that starts the build.
 
 **I build, you wander off.** Research, a plan, then one small task after the other: a new agent builds it, its proof runs, it is
 committed. What a builder doubted stays on its task, where the next one and the checker read it. A second reader tries the plan, then each
-milestone; a part that could do harm is checked at once. Whoever finds a fault looks again once it is mended.
+milestone; a part that could do harm is checked at once. What breaks a promise the way you will use it, loses your work or does harm is mended, and whoever
+found it looks again. Only a checker may agree to leave one, with a reason, and then you hear of it. Any other fault I tell you at the end, and mend it if you ask.
 I tell you what happened in single lines, good news or bad, open each new picture, and interrupt only for what your page cannot answer.
 Talk to me at any time. "Stop" stops.
 
@@ -111,8 +112,8 @@ Talk to me at any time. "Stop" stops.
 How to open it, how to check it and what it cannot do stand in the project itself, so whoever gets only a copy can go on without me: in a new
 one a short README, in an old one the place it already has. If it has none, I add none, and say so.
 
-**Demonstrated** means: every promise you did not put off was tried by a checker and seen working, every fault that was found has an answer, and a
-screen was filmed. The last check and the proof saw the very version you get. Otherwise it is **built, not demonstrated**, and I say why.
+**Demonstrated** means: every promise you did not put off was tried by a checker and seen working, every fault that breaks one in ordinary use, loses
+work or does harm has an answer, and a screen was filmed. Smaller faults are told beside it. The last check and the proof saw the very version you get. Otherwise it is **built, not demonstrated**, and I say why.
 
 No agent decides that. Whoever looked files what it saw in a fixed form, and a script, [the gate](plugins/kiln/hooks/gate.pl), reads those filed
 facts and nobody's prose. What a checker could not try is said, and does not count as checked until another has tried it. Beside the word stands
@@ -223,11 +224,12 @@ forbid it the servers' tools.
 
 I do not vouch for what nobody saw. That includes me. All of this was on Linux, unless it says Windows. The bill, the old script and the euros began at a finished page,
 without the talk with Da Vinci, and used the new gate while it was still being mended. The dinner, the radio volume, the lent books, the race, the
-expenses and the opened food went the whole way from `/kiln`, all on 26 December, on builds from before my last repairs.
+expenses, the opened food and the seedlings went the whole way from `/kiln`, all on 26 December; only the seedlings on 3.3.2, before its very last repair.
 
 | | |
 |:-:|:--|
-| ✓ | The last run before this release: opened food on a list for the phone, what goes first on top, 28 minutes from the wish to the handover, with all three families. GPT and a fresh Claude each found that a list opened twice took off the wrong food. Then Antigravity saw the cream vanish in the film with nobody near it, and I handed nothing over until that was explained and filmed again. True when used by hand in Chrome; no real phone |
+| ✓ | The last run before this release: seedling trays that want a half turn every other day, a page for the phone, 34 minutes from the wish to the handover, with all three families. A quick double tap ticked two trays; mended. With the page open in two tabs, an unanswered "Remove?" can still lose what you change in the other; the checker let that stay, and I said so at the end. Of one other rare fault I told only half. Eight of the minutes went into looking again at what had already held. True when used by script in Chrome; no real phone |
+| ✓ | Opened food on a list for the phone, what goes first on top, 28 minutes from the wish to the handover, with all three families. GPT and a fresh Claude each found that a list opened twice took off the wrong food. Then Antigravity saw the cream vanish in the film with nobody near it, and I handed nothing over until that was explained and filmed again. True when used by hand in Chrome; no real phone |
 | ✓ | A page that says when to start which dish and calls you, from `/kiln` to the handover, 1 hour 55 minutes. More than half of it went into looks and repairs after the page stood; they found a dinner that jumped to Sunday and a double click that took two dishes. True when used by hand. It does not know that you have one oven, and Da Vinci had not said so aloud |
 | ✓ | A wish for an old project with a history: a browser extension learns each site's volume, 72 minutes, the longest part planning and checking. Three commits on a branch of their own, nothing new lying about, its README true again, and the person's own unsaved note left out of every commit. Tried in Chromium with test tones, not on a real radio page and by nobody's ear |
 | ✓ | A list of lent books for the terminal, about half an hour: stopped in the middle of a task, closed, taken up again; then the terminal killed while a builder was at work. GPT broke it five ways, all mended; nothing of the work was lost. But a word the person had changed meanwhile went into a commit, unasked; a later trial on a mended build kept such a change out. An earlier build of mine took a dead session for a living one there; I now look which session really builds |
@@ -240,7 +242,8 @@ expenses and the opened food went the whole way from `/kiln`, all on 26 December
 | ✗ | A week planner that I called demonstrated, 47 minutes. "Thursday 3" landed at the wrong hour, and GPT, which had found that, never saw the page again after the repairs. That gate is gone; the new one asks for a last look at the final version |
 | ✗ | A checker with a browser, from outside: neither GPT nor Antigravity could open one where we tried. Both said so, and a fresh Claude looked instead |
 | ? | macOS. And Windows without Git for Windows, or a whole run there in a mode that asks |
-| ? | Anything big |
+| ? | Two bigger wishes: a carpenter's quotes with photos and a PDF, and a button that tells two phones when the cat was fed. Begun on 3.3.1, and neither handed over after more than two hours, when this was written. Round after round the looks found something real, newer photos and a price wiped out by an old tab, a feeding that got lost between the phones. So begin small |
+| ? | Anything bigger than that |
 
 In all of them the person was an agent too. So start with something you would enjoy, not something you depend on, and nothing where a mistake
 hurts somebody.

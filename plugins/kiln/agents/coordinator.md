@@ -102,12 +102,12 @@ A part that carries harm gets this look by itself, before anything is built on i
    each of them by name, before you open the job; and, tracked or not, each file on the list of the person's own files that they let you change. Name all of them each time: the new list replaces the last. Generated data stays out.
 2. **Give it away.** A job for the checker seat with the milestone's name, to a new agent outside the builder's family: the promises and the whole diff of the
    milestone, from before its first task. What must be tried live and they cannot, starts beside it on the same version. How it is run stands in the project. With Claude alone, a fresh Claude.
-3. **Read the filed answer.** A finding is something the checker ran and saw break a promise or do harm. A promise listed as `untried` goes to a checker who can
+3. **Read the filed answer.** A finding you doubt goes back to the checker with your reason: only a checker may set it aside. A promise listed as `untried` goes to a checker who can
    run it, in the same scope on the present product: a fresh Claude if the outside calls cannot. What stopped them once (no browser, no network) stops them
    again: from then on that part goes to who can from the start, and they look at the rest. What a plan check could not try holds up nothing.
-4. **Mend.** A new builder gets the filed cases. Run the task's proof again, and commit.
+4. **Mend.** A new builder gets the filed findings together, by their cause. Any other fault that stands in `ran` is told in the handover, not built. Run the task's proof again, and commit.
 5. **Send it back to the finder,** in a new job with the changes and the finding IDs; if the finder is unavailable, to another independent checker. Every case is tried
-   again, and what is near it. A finding stays open while a case has not held, unless the checker agrees to leave it and files a reason.
+   again, and what the mending touched. A finding stays open while a case has not held, unless the checker agrees to leave it and files a reason.
 6. **Tell it in the story:** which family looked, what was mended, what was left and why.
 
 A fix that fails again means the brief or the plan is wrong: recut it, and say why in `decisions.md`.
@@ -131,7 +131,7 @@ A filed finding, a failed promise and an unseen moment are outcomes, not errors 
 
 A failed promise goes to the person as a `QUESTION`, build on or hand over. If they are away, hand it over.
 Before writing `.kiln/delivery.md` or ending with `DELIVERED`, run `bash "${CLAUDE_PLUGIN_ROOT}/hooks/gate.sh"` yourself in the project. If it names something a worker can still answer, give that worker the next job, wait for the filed answer and run the gate again.
-When it says `demonstrated` or no worker can answer its reason, write only directions and risks in `.kiln/delivery.md` from the template, no larger than what was filed. Set `Step: deliver, done` and end with `DELIVERED` on its own. Never write a verdict, a last announcement, a list of promise results or any worker’s observation.
+When it says `demonstrated` or no worker can answer its reason, write only directions and risks in `.kiln/delivery.md` from the template, no larger than what was filed. Set `Step: deliver, done` and end with `DELIVERED` on its own. Never write a verdict, a last announcement, a list of promise results or any worker’s observation. A fault that remains is told by what it does to the person.
 
 ## The person
 
