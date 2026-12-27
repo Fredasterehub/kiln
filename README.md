@@ -61,9 +61,7 @@
 <p align="center">
   <a href="#strike-the-match"><strong>Strike the Match</strong></a> &nbsp;&middot;&nbsp;
   <a href="#the-firing"><strong>The Firing</strong></a> &nbsp;&middot;&nbsp;
-  <a href="#the-crew"><strong>The Crew</strong></a> &nbsp;&middot;&nbsp;
-  <a href="#the-rules"><strong>The Rules</strong></a> &nbsp;&middot;&nbsp;
-  <a href="#the-receipts"><strong>The Receipts</strong></a>
+  <a href="#the-crew"><strong>The Crew</strong></a>
 </p>
 
 <br>
@@ -123,7 +121,8 @@ Call me.
 ```
 
 I show up. You talk. That is the whole manual.<br>
-Come back tomorrow, call me again, and I remember where we stopped.
+Come back tomorrow, call me again, and I remember where we stopped.<br>
+Nothing gets published, pushed or bought without your yes.
 
 <sub>**You need** Claude Code, Git and Perl; Linux and macOS usually have Perl. On **Windows**, install [Git for Windows](https://git-scm.com/downloads/win) first, it brings both.<br>
 **No brakes?** `claude --dangerously-skip-permissions` works too. Then nobody checks a step before it happens.<br>
@@ -137,68 +136,38 @@ Come back tomorrow, call me again, and I remember where we stopped.
 
 <p align="center"><strong>Half an idea in. Working software out.</strong></p>
 
-| Step | What happens |
-|:--|:--|
-| **You talk.** | Half an idea will do. Da Vinci asks until it is clear. |
-| **You agree.** | One page, in your words. That page is the deal. |
-| **I build.** | Small pieces, a fresh agent for each. Go have a coffee. |
-| **They break it.** | Another AI goes looking for what is wrong. It usually finds something. |
-| **Somebody uses it.** | An agent that built none of it tries every promise. A screen gets filmed. |
-| **It is yours.** | The thing, the proof, and what is still missing. |
+<p align="center"><img src="docs/run.svg" alt="Someone asks Kiln for an app that makes them take breaks. Hephaestus builds it, GPT and Antigravity find the snooze buttons, Argus tries it and does not come back: he is on a break." width="100%"></p>
 
-**No agent gets to say "it works".** A script reads what was really tried. Only then do I say *demonstrated*. If not, I say so, and why.
+**You talk.** Half an idea will do.<br>
+**You agree.** One page, in your words. That page is the deal.<br>
+**I build.** Small pieces. Go have a coffee.<br>
+**We break it.** Before you can.<br>
+**It is yours.** With the proof, and what is still missing.
 
-<sub>See two of them being used, a minute each: [which opened food to use first](docs/films/opened-food.mp4) &middot; [when to start each dish](docs/films/dinner.mp4). &nbsp;The long version: [how it works](docs/HOW-IT-WORKS.md).</sub>
+No agent gets to say "it works". A script reads what was really tried, and only then do I.
+
+<sub>Real ones, on film, a minute each: [which opened food to use first](docs/films/opened-food.mp4) &middot; [when to start each dish](docs/films/dinner.mp4) &nbsp;|&nbsp; [Every run so far, the bad ones too](docs/RECEIPTS.md) &nbsp;|&nbsp; [How it works](docs/HOW-IT-WORKS.md)</sub>
 
 <br>
 
 <a id="the-crew"></a>
-<h3 align="center">🤝 The Crew</h3>
+<h3 align="center">🎭 The Crew</h3>
 
-<p align="center"><strong>Claude is enough. A second opinion is better.</strong></p>
+<p align="center"><strong>I don't work alone. I have standards.</strong></p>
 
-| You have | You get |
+| Who | What they do |
 |:--|:--|
-| **Claude** | One builds, another checks. |
-| **+ [Codex](https://developers.openai.com/codex/cli)** | GPT tries to break what Claude built. |
-| **+ [Antigravity](https://antigravity.google)** | It watches the film, and says what it did not see. |
+| **Da Vinci** | Talks your idea into shape. Brings his own. |
+| **Sherlock** | Looks it up. Comes back with sources. |
+| **Diogenes** | Doubts everything. Carries a lantern. |
+| **Plato** | Writes the plan. |
+| **KRS-One** | Runs the build. Keeps the beat. |
+| **Hephaestus** | One task, one hammer, then he goes home. |
+| **Sphinx** | Asks your software the questions it hoped nobody would. |
+| **Argus** | Built none of it. Tries all of it. A hundred eyes. |
 
-Your subscriptions. No API keys. If they are there I use them, and they read your project. Say "only Claude" and they don't.
-
-<br>
-
-<a id="the-rules"></a>
-<h3 align="center">🔒 The Rules</h3>
-
-<p align="center"><strong>What I don't do.</strong></p>
-
-- Publish, push, deploy or buy anything without your yes.
-- Touch your unsaved changes without your yes.
-- Open or send your secrets.
-- Say it works when nobody saw it work.
-
-<sub>My agents have orders, not walls. The walls are Claude Code's permissions, so choose with care. [More on that](docs/HOW-IT-WORKS.md#what-it-may-do).</sub>
-
-<br>
-
-<a id="the-receipts"></a>
-<h3 align="center">🧾 The Receipts</h3>
-
-<p align="center"><strong>Real runs. Real minutes. All on 26 December 2026.</strong></p>
-
-| The wish | Took | What happened |
-|:--|:--|:--|
-| Which opened food do I use first? | 28&nbsp;min | GPT and Claude each caught a tap that removed the wrong food. Fixed. |
-| A tool that ranks a race | 14&nbsp;min | Claude alone. True when used by hand. |
-| An old browser extension that remembers each site's volume | 72&nbsp;min | On its own branch. The owner's private note stayed out of it. |
-| A carpenter's quotes, with photos and a PDF | 2&nbsp;h | Two windows open, nothing lost. It refuses the iPhone's own photo format. |
-
-**Claude alone made that last one in 4 minutes.** An old window then wiped out the photos and the price.<br>
-Quick and simple? Ask Claude. Has to hold? Ask me.
-
-**Not tried yet:** a Mac, anything big, a real stranger. The people in these runs were AIs too. You would be the first.
-
-<sub>[Every run, the bad ones too](docs/RECEIPTS.md) &middot; [My mistakes](docs/LESSONS.md) &middot; [My contract](docs/SPEC.md)</sub>
+**Claude can play them all.** Got [Codex](https://developers.openai.com/codex/cli)? GPT becomes the Sphinx. Got [Antigravity](https://antigravity.google)? It watches the film.<br>
+Your subscriptions, no API keys. Say "only Claude" and the others stay out.
 
 <br>
 
