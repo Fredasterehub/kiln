@@ -3,7 +3,7 @@
 <rect x=".5" y=".5" width="879" height="451" rx="12" fill="#1c1917" stroke="#D4A574" stroke-opacity=".25"/>
 <path d="M0 42H880M604 42V452" stroke="#D4A574" stroke-opacity=".15"/>
 <circle cx="24" cy="21" r="5.5" fill="#C1666B"/><circle cx="43" cy="21" r="5.5" fill="#D4A574"/><circle cx="62" cy="21" r="5.5" fill="#8fae7e"/>
-<text x="302" y="26" text-anchor="middle" fill="#6b625c">claude</text><text x="630" y="26" fill="#6b625c">at work</text>
+<text x="302" y="26" text-anchor="middle" fill="#94887f">claude</text><text x="630" y="26" fill="#94887f">at work</text>
 <g class="k1"><text x="30" y="84" fill="#D4A574" font-weight="700">&gt;</text></g><text class="k2" x="50" y="84" fill="#e7e0da">/kiln an app that makes me take breaks</text>
 <text class="k3" x="50" y="111" fill="#D4A574">I am Kiln. I am not an oven. Was that your stomach?</text>
 <g class="k4"><text x="30" y="138" fill="#D4A574" font-weight="700">&gt;</text></g><text class="k5" x="50" y="138" fill="#e7e0da">I snoozed it</text>
@@ -16,16 +16,16 @@
 <g class="k12"><text x="30" y="351" fill="#D4A574" font-weight="700">&gt;</text></g><text class="k13" x="50" y="351" fill="#e7e0da">done??</text>
 <text class="k14" x="50" y="378" fill="#D4A574">He is on a break.</text>
 <text class="k15" x="50" y="405" fill="#D4A574">Your turn.</text>
-<circle cx="640" cy="107" r="4.5" fill="none" stroke="#6b625c" stroke-width="1.5"/><text x="658" y="112" fill="#6b625c">Da Vinci</text><text x="658" y="131" fill="#6b625c" font-size="12">talks it into shape</text>
+<circle cx="640" cy="107" r="4.5" fill="none" stroke="#94887f" stroke-width="1.5"/><text x="658" y="112" fill="#94887f">Da Vinci</text><text x="658" y="131" fill="#94887f" font-size="12">talks it into shape</text>
 <g class="k16 live"><circle class="pulse" cx="640" cy="107" r="5" fill="#D4A574"/><text x="658" y="112" fill="#D4A574" font-weight="700">Da Vinci</text><text x="658" y="131" fill="#e7e0da" font-size="12">talks it into shape</text></g>
 <g class="k17"><rect x="630" y="97" width="20" height="20" fill="#1c1917"/><text x="634" y="112" fill="#8fae7e">✓</text></g>
-<circle cx="640" cy="169" r="4.5" fill="none" stroke="#6b625c" stroke-width="1.5"/><text x="658" y="174" fill="#6b625c">Hephaestus</text><text x="658" y="193" fill="#6b625c" font-size="12">one task, one hammer</text>
+<circle cx="640" cy="169" r="4.5" fill="none" stroke="#94887f" stroke-width="1.5"/><text x="658" y="174" fill="#94887f">Hephaestus</text><text x="658" y="193" fill="#94887f" font-size="12">one task, one hammer</text>
 <g class="k18 live"><circle class="pulse" cx="640" cy="169" r="5" fill="#D4A574"/><text x="658" y="174" fill="#D4A574" font-weight="700">Hephaestus</text><text x="658" y="193" fill="#e7e0da" font-size="12">one task, one hammer</text></g>
 <g class="k19"><rect x="630" y="159" width="20" height="20" fill="#1c1917"/><text x="634" y="174" fill="#8fae7e">✓</text></g>
-<circle cx="640" cy="231" r="4.5" fill="none" stroke="#6b625c" stroke-width="1.5"/><text x="658" y="236" fill="#6b625c">Sphinx</text><text x="658" y="255" fill="#6b625c" font-size="12">tries to break it</text>
+<circle cx="640" cy="231" r="4.5" fill="none" stroke="#94887f" stroke-width="1.5"/><text x="658" y="236" fill="#94887f">Sphinx</text><text x="658" y="255" fill="#94887f" font-size="12">tries to break it</text>
 <g class="k20 live"><circle class="pulse" cx="640" cy="231" r="5" fill="#D4A574"/><text x="658" y="236" fill="#D4A574" font-weight="700">Sphinx</text><text x="658" y="255" fill="#e7e0da" font-size="12">tries to break it</text></g>
 <g class="k21"><rect x="630" y="221" width="20" height="20" fill="#1c1917"/><text x="634" y="236" fill="#8fae7e">✓</text></g>
-<circle cx="640" cy="293" r="4.5" fill="none" stroke="#6b625c" stroke-width="1.5"/><text x="658" y="298" fill="#6b625c">Argus</text><text x="658" y="317" fill="#6b625c" font-size="12">a hundred eyes</text>
+<circle cx="640" cy="293" r="4.5" fill="none" stroke="#94887f" stroke-width="1.5"/><text x="658" y="298" fill="#94887f">Argus</text><text x="658" y="317" fill="#94887f" font-size="12">a hundred eyes</text>
 <g class="k22 live"><circle class="pulse" cx="640" cy="293" r="5" fill="#D4A574"/><text x="658" y="298" fill="#D4A574" font-weight="700">Argus</text><text x="658" y="317" fill="#e7e0da" font-size="12">a hundred eyes</text></g>
 <g class="k23"><rect x="630" y="283" width="20" height="20" fill="#1c1917"/><text x="634" y="298" fill="#8fae7e">✓</text></g>
 </svg>
