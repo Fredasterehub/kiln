@@ -137,7 +137,7 @@ Come back tomorrow, call me again, and I remember where we stopped.
 
 <p align="center"><strong>Half an idea in. Working software out.</strong></p>
 
-| | |
+| Step | What happens |
 |:--|:--|
 | **You talk.** | Half an idea will do. Da Vinci asks until it is clear. |
 | **You agree.** | One page, in your words. That page is the deal. |
@@ -188,10 +188,10 @@ Your subscriptions. No API keys. If they are there I use them, and they read you
 
 | The wish | Took | What happened |
 |:--|:--|:--|
-| Which opened food do I use first? | 28 min | GPT and Claude each caught a tap that removed the wrong food. Fixed. |
-| A tool that ranks a race | 14 min | Claude alone. True when used by hand. |
-| An old browser extension that remembers each site's volume | 72 min | On its own branch. The owner's private note stayed out of it. |
-| A carpenter's quotes, with photos and a PDF | 2 h | Two windows open, nothing lost. It refuses the iPhone's own photo format. |
+| Which opened food do I use first? | 28&nbsp;min | GPT and Claude each caught a tap that removed the wrong food. Fixed. |
+| A tool that ranks a race | 14&nbsp;min | Claude alone. True when used by hand. |
+| An old browser extension that remembers each site's volume | 72&nbsp;min | On its own branch. The owner's private note stayed out of it. |
+| A carpenter's quotes, with photos and a PDF | 2&nbsp;h | Two windows open, nothing lost. It refuses the iPhone's own photo format. |
 
 **Claude alone made that last one in 4 minutes.** An old window then wiped out the photos and the price.<br>
 Quick and simple? Ask Claude. Has to hold? Ask me.

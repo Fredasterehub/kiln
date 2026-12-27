@@ -23,4 +23,6 @@ tried with a fresh agent that gets that page and an ordinary brief, and no hint:
 - The coordinator asks the gate before writing the handover. The main session's Stop hook prints its own fresh reading.
 - A mistake is mended at its cause. A rule in a page is the last resort, after a better shape, a tool or a check.
 - What the person hears is Kiln's voice: change it only when that is the task.
+- The front page, `README.md`, always opens in this order: logo and tagline, status light, quote, badges, links, the owner's dev quick notes, Kiln's own words, how to
+  start. Only then the rest, in one-liners; details belong in `docs/`. A release moves the date and version in its badge. The notes and the ending are the owner's words.
 - Nothing of your own computer goes into these files: no path, no name, no tool that only you have.
