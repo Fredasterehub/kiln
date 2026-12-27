@@ -23,7 +23,7 @@
 <path d="M14 498H598M14 530H598" stroke="#8b8784" stroke-opacity=".7"/><text x="22" y="520" fill="#e8e6e3" >❯</text><rect class="cur" x="40" y="507" width="8" height="17" fill="#e8e6e3" opacity=".0"/>
 <text x="30" y="550" font-size="13"><tspan fill="#e2b45a">⏵⏵ auto mode on</tspan><tspan fill="#8b8784"> (shift+tab to cycle)</tspan></text>
 <g class="k19"><text x="30" y="570" fill="#e8e6e3" font-size="13" >● main</text><text x="30" y="588" fill="#8b8784" font-size="13" >◯ kiln:coordinator (+1)   Run the Kiln build</text></g>
-<g class="k20"><text x="794" y="300" fill="#4a4744" text-anchor="middle" font-size="13" >whoever works shows up here</text></g>
+<g class="k20"><text x="794" y="300" fill="#8b8784" text-anchor="middle" font-size="13" >whoever works shows up here</text></g>
 <g class="k21"><rect x="622.5" y="58.5" width="343" height="176" rx="6" fill="#191817" stroke="#D4A574" stroke-opacity=".55"/><text x="638" y="84" fill="#e8e6e3" font-weight="700" >Bob builds the break</text></g>
 <g class="k22"><text x="638" y="112" fill="#8b8784" font-size="13" >Reading the brief.</text></g>
 <g class="k23"><text x="638" y="134" fill="#8b8784" font-size="13" >One timer. One full screen.</text></g>
