@@ -150,11 +150,12 @@ Nothing gets published, pushed or bought without your yes.
 
 <sub>A real run in an old project, shortened: 72 minutes, 3 commits, 26 December 2026.</sub>
 
-**You talk.** Half an idea will do.<br>
-**You agree.** One page, in your words. That page is the deal.<br>
-**I build.** Small pieces. Go have a coffee.<br>
-**We break it.** Before you can.<br>
-**It is yours.** With the proof, and what is still missing.
+**Agree.** One page: what you will be able to do, and how we will know.<br>
+**Plan.** Somebody tries to break it before a line is written.<br>
+**Build.** Small tasks on a branch of their own. A commit for each.<br>
+**Review.** One reads the code, one uses the thing. What they find goes back.<br>
+**Prove.** An agent that built none of it tries every promise, on film.<br>
+**Hand over.** The commits, the proof, and what is still open.
 
 No agent gets to say "it works". A script reads what was really tried, and only then do I.
 
