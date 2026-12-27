@@ -136,7 +136,7 @@ Nothing gets published, pushed or bought without your yes.
 
 <p align="center"><strong>Half an idea in. Working software out.</strong></p>
 
-<p align="center"><img src="docs/run.svg" alt="Someone asks Kiln for an app that makes them take breaks. Bob builds it, the Sphinx and Antigravity find the snooze buttons, Karen tries it and does not answer: she is on a break." width="100%"></p>
+<p align="center"><img src="docs/run.svg" alt="Someone asks Kiln for an app that makes them take breaks. Mario builds it, Luigi and Antigravity find the snooze buttons, Karen tries it and does not answer: she is on a break." width="100%"></p>
 
 **You talk.** Half an idea will do.<br>
 **You agree.** One page, in your words. That page is the deal.<br>
@@ -162,11 +162,10 @@ No agent gets to say "it works". A script reads what was really tried, and only 
 | **Scully** | Wants proof. The plan has none yet. |
 | **Plato** | Writes the plan. |
 | **KRS-One** | Runs the build. Keeps the beat. |
-| **Bob** | Can he build it? One task at a time, yes. |
-| **Sphinx** | Asks your software the questions it hoped nobody would. |
+| **Mario & Luigi** | One builds it. The other breaks it. Next task, next pair: Tintin & Milou, Kaneda & Tetsuo, Yin & Yang... |
 | **Karen** | Built none of it. Tries all of it. Would like a word with your software. |
 
-**Claude can play them all.** Got [Codex](https://developers.openai.com/codex/cli)? GPT becomes the Sphinx. Got [Antigravity](https://antigravity.google)? It watches the film.<br>
+**Claude can play them all.** Got [Codex](https://developers.openai.com/codex/cli)? GPT takes the second seat, the one that breaks things. Got [Antigravity](https://antigravity.google)? It watches the film.<br>
 Your subscriptions, no API keys. Say "only Claude" and the others stay out.
 
 <br>
