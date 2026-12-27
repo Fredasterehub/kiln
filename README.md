@@ -137,6 +137,7 @@ Nothing gets published, pushed or bought without your yes.
 <p align="center"><strong>Half an idea in. Working software out.</strong></p>
 
 <p align="center"><img src="docs/run.svg" alt="Someone asks Kiln for an app that makes them take breaks. Mario builds it, Luigi and Antigravity find the snooze buttons, Karen tries it and does not answer: she is on a break." width="100%"></p>
+<p align="center"><sub>Shown in Herdr. In a plain terminal it is the same Kiln, without the tabs.</sub></p>
 
 **You talk.** Half an idea will do.<br>
 **You agree.** One page, in your words. That page is the deal.<br>
