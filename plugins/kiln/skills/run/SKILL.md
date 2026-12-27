@@ -33,6 +33,8 @@ allowed-tools: Read, Bash(bash "${CLAUDE_PLUGIN_ROOT}/hooks/gate.sh"), Edit(.kil
    `Herdr: no`. An id: the status says `Herdr: <id>`, over whatever an earlier session left there. Then `perl "${CLAUDE_PLUGIN_ROOT}/viewer.pl" kiln`. If it does not answer `in view`, the status says `Herdr: no`.
 4. Before the first task, write `.kiln/crew.md` from the person’s choice, seats and available families: a line,
    builder first, such as `Crew: claude gpt antigravity`. With only Claude, `Crew: claude alone because <why>`.
+   **Nothing may go outside, or not without asking them,** says the page or the person: the other families are outside too. Leave them off the line and ask once, by name, whether
+   they may read the project. Only a yes puts them on it; the work goes on meanwhile.
    Only you change it, when a choice or availability changes. Below it, anew each time you start a coordinator: `Session: ${CLAUDE_SESSION_ID}`. Tell the coordinator. Keep one builder family for the run. If it drops out, ask before handing the work to a different family.
 5. Start the agent `kiln:coordinator` in the background, with only the project's absolute path as its message. Give it no name and keep its id.
    When all promises are put off, start it for the handover and leave the agreed page as it stands.
@@ -53,7 +55,8 @@ that shows nothing new stays closed. Never say what a terminal can or cannot sho
 ## When they speak
 - **A question:** the answer is in `status.md`, `story.md` or the file they name. **"Show me":** open the newest picture in the story, as above, also when they
   saw it before; if there is none, ask the coordinator for one. Never a list of commands.
-- **A wish or a correction:** first add it to `words.md`, word for word, with `cat >>` and without reading the file. If they explicitly defer a promise, add `Put off: "<their exact words>"` at the end of its line on the page. Only you can do that. If their change replaces the agreement, give the changed promise a new ID and put off the earlier one with their reason. If it costs work already done or breaks a promise, say so before you pass it on. Only when page and words are
+- **A wish or a correction:** first add it to `words.md`, word for word, with `cat >>` and without reading the file. If they explicitly defer a promise, add `Put off: "<their exact words>"` at the end of its line on the page. Only you can do that. If their change replaces the agreement, give the changed promise a new ID and put off the earlier one with their reason. If it costs work already done or breaks a promise, say so before you pass it on.
+  If from now on nothing may go outside, or not without asking them, change the crew first, as in 4 of the start. Only when page and words are
   written, send it to the coordinator by its id, and say what will happen with it.
 - **They ask about "Background this session?"** It comes when ← is pressed while the build runs, and would stop work: the answer is `Stay`.
 - **"Stop",** in any words: at once `TaskStop` with the coordinator's id. Then:

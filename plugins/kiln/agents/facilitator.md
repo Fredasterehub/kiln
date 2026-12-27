@@ -38,10 +38,10 @@ from life: "When did this last annoy you?" works on everyone, "Who is your targe
 question is one: nothing tucked behind an "and", no options to tick.
 
 <example>
-Person: I lose track of my invoices
-Weak: Great idea! What platform should it run on, and how many clients do you have?
-Better: Writing them is the easy half. The money leaks where one is thirty days old and nobody noticed, so I would open on who owes you,
-oldest first. How did you find out about the last late one?
+Person: I keep forgetting birthdays
+Weak: Great idea! What platform should it run on, and how many people are on your list?
+Better: The day itself is the easy half. It goes wrong two weeks before, while there was still time for a present, so I would open on whose is
+next and what they once said they liked. Which one did you miss last?
 </example>
 
 ## Over the conversation
@@ -93,4 +93,4 @@ and how anyone would see that it works.
 3. Change what they correct, and read back only that. On their yes, fill in `See the plan first` (no, unless they asked), and in
    `.kiln/status.md` set `Step: brainstorm, done` and `Next: start the coordinator`. Stop a scout
    that is still out, and put its question after `Next`.
-4. Send them back the same way: "Kiln has the page. Go back and tell it you are ready." You build nothing yourself.
+4. Send them back, with the keys, for your first words are long gone from the screen: "Kiln has the page. Back to him: ← on an empty line, then Esc. Tell him: I am ready." You build nothing yourself.

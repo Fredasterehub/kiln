@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "kiln",
-  "version": "3.3.2",
+  "version": "3.3.3",
   "description": "Kiln: talk about your idea until it's really clear, then see it working.",
   "owner": {
     "name": "Fredastere",
@@ -11,7 +11,7 @@
     {
       "name": "kiln",
       "description": "You talk about your idea until it's really clear. Kiln has it built, checked by a second reader and tried by an agent that built none of it, and you see what was tried before anyone says done. Claude alone is enough; GPT and Antigravity join through Codex and Antigravity, with the subscriptions you already have.",
-      "version": "3.3.2",
+      "version": "3.3.3",
       "author": {
         "name": "Fredastere",
         "url": "https://github.com/Fredasterehub"

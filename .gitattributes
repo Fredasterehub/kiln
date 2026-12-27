@@ -1,2 +1,4 @@
 # A Windows checkout must not turn the shell scripts into CRLF.
 *.sh text eol=lf
+# GitHub takes some of them for Prolog.
+*.pl linguist-language=Perl

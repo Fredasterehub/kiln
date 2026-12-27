@@ -190,10 +190,15 @@ cp .kiln/{crew,vision}.md "$scratch/recheck/.kiln/"
     incomplete='{"ran":"The greeting command.","found":[],"tried":[],"untried":[{"promise":"P1","reason":"The check could not launch the product."}]}'
     run open limited-plan checker claude plan
     file limited-plan "$incomplete"
+    run open earlier checker claude M1 P1
+    file earlier '{"ran":"The greeting command.","found":[{"kind":"promise","target":"P1","cases":["Read the greeting."],"observation":"The greeting drops the name."}],"tried":[],"untried":[]}'
+    echo Mended >> app
     run open limited-review checker claude M1
     expect "$(file limited-review "$incomplete")" 'Not tried P1. The check could not launch the product.'
     run open other-review checker claude M2
     file other-review "$clean"
+    run open repair-only checker claude M1 earlier-1
+    file repair-only '{"ran":"The greeting command.","found":[],"tried":[{"finding":"earlier-1","result":"retried","cases":["held"],"reason":"The name appears in the greeting."}],"untried":[]}'
     shown_both='{"directions":"Run it.","outcomes":[{"promise":"P1","result":"shown","observation":"Hello."},{"promise":"P10","result":"shown","observation":"The name survived."}]}'
     run open proof prover claude
     capture P1
@@ -203,6 +208,34 @@ cp .kiln/{crew,vision}.md "$scratch/recheck/.kiln/"
     run open replacement checker claude M1
     file replacement "$clean"
     expect "$(run)" 'demonstrated'
+)
+
+# Same-version tries count on either side of an omission, and a later version can answer it too.
+mkdir -p "$scratch/answered/.kiln"
+cp .kiln/{crew,vision}.md "$scratch/answered/.kiln/"
+(
+    cd "$scratch/answered"
+    printf '\n- **P2. Greet by name.**\n' >> .kiln/vision.md
+    echo Product > app
+    run release app
+    run open before checker claude product P1
+    file before "$clean"
+    run open limited checker claude product
+    file limited '{"ran":"The greeting command.","found":[],"tried":[],"untried":[{"promise":"P1","reason":"Could not launch."},{"promise":"P2","reason":"Could not launch."},{"promise":"P10","reason":"Could not launch."}]}'
+    run open after checker claude product P10
+    file after "$clean"
+    echo Changed >> app
+    run open later checker claude product P2
+    file later '{"ran":"The greeting command.","found":[{"kind":"promise","target":"P2","cases":["Give a name."],"observation":"It drops the name."}],"tried":[],"untried":[]}'
+    echo Mended >> app
+    run open repaired checker claude product later-1
+    file repaired '{"ran":"The greeting command.","found":[],"tried":[{"finding":"later-1","result":"retried","cases":["held"],"reason":"It greeted by name."}],"untried":[]}'
+    run open proof prover claude
+    capture P1
+    capture P2
+    capture P10
+    file proof '{"directions":"Run it.","outcomes":[{"promise":"P1","result":"shown","observation":"Hello."},{"promise":"P2","result":"shown","observation":"Hello, Ada!"},{"promise":"P10","result":"shown","observation":"The name survived."}]}'
+    [[ $(run) == demonstrated* ]] || { run; exit 1; }
 )
 
 # The first full look may carry a finding of the plan along. A later look at a repair is no full look.

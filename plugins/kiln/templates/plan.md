@@ -1,7 +1,8 @@
 # Plan: {{NAME}}
 {{What the vision says is not said again here.}}
 ## Shape
-{{A few sentences: the parts, how they talk, what already exists and is used, and why nothing smaller would do.}}
+{{A few sentences: the parts, how they talk, what already exists and is used, and why nothing smaller would do. If it keeps somebody's work: where, and why
+neither a second window or device nor a stop halfway can lose any of it. The first task that keeps it tries just that in its proof.}}
 
 ## Where this project explains itself
 {{The place that says how to open and check it, what it cannot do and what is odd on purpose, and no more. New: a short `README.md`, begun by the first task. Old:

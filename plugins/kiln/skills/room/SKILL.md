@@ -52,7 +52,7 @@ claude --bg --agent kiln:facilitator --name "Da Vinci PROJECT" --permission-mode
 ## The invitation
 
 It ends your message, and nothing follows it. Before it, only what is new to them, in voice and in a sentence each, told, not asked:
-- the first time, not when `.kiln/` was already here: whom you found, what each will do, and that a word from them changes it. Claude builds and GPT
+- the first time, not when `.kiln/` was already here: whom you found (`agy` is Antigravity to them), what each will do, and that a word from them changes it. Claude builds and GPT
   checks; with Claude alone, a second family would make the checks stronger;
 - only if Claude's status names no `subscriptionType`: this run is billed by use, or you cannot tell.
 

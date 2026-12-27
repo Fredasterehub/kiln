@@ -1,7 +1,7 @@
 # Kiln: the spec
 
 The one contract for this version. Builders work from it; when it and the code disagree, one of them is a defect.
-Status: 3.3.2, alpha. Built and tried on Linux; one whole run on Windows with Git for Windows, on a build shortly before this one; macOS untried. What was measured is in LESSONS.md and below.
+Status: 3.3.3, alpha. Built and tried on Linux; one whole run on Windows with Git for Windows, on a build shortly before this one; macOS untried. What was measured is in LESSONS.md and below.
 
 ## What Kiln is
 
@@ -162,6 +162,8 @@ and `words.md` come out, plus one line saying the vision is ready.
 **Measured on Claude Code 2.1.357, 22 December 2026:** a subagent opened from the panel reports to the main session at every
 stop (11 of 11), so it cannot host the brainstorm. A background session never does, in default, auto and bypass modes, and
 it survives a closed terminal. Agent teams were not tried: experimental, and teammates report to the lead by design.
+Tried again on 2.1.358, 26 December: the same at every stop (4 of 4), and his row leaves the list at his first question. A command that only waits keeps the row, not the
+silence (3 of 3 questions reached the main session), so the room stays.
 
 ## Seats: roles, never product names
 
@@ -202,7 +204,7 @@ The Perl caller starts outside workers, validates their answers and files their 
 
 Herdr groups the workers by step: Research & plan, Build and Proof. Each worker has a pane named for their work. Da Vinci uses a native `claude attach` pane. The story follows `.kiln/story.md` beside Kiln.
 
-A worker’s pane appends the words from their stream and the findings or outcomes filed for their job. It shows a failed call and its reason even when there was no filing. A clean worker closes when done. A fault or failed call stays red until the person closes it or the coordinator confirms the repair and closes it. A stopped or unknown outcome has no tick. The gate still decides the result.
+A worker’s pane appends the words from their stream and the findings or outcomes filed for their job. Every pane closes when its worker has finished, with or without a finding: the story tells what was found, and the files keep it. No pane reports an error or a block to Herdr, which would call the person for something that is in hand. The gate still decides the result.
 
 Herdr handles layout, width and scrollback. The viewer reads the files the workers already write. Closing a pane leaves their work running.
 

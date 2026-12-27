@@ -73,13 +73,12 @@ const claude = (content, stop_reason) => ({ type: 'assistant', message: { conten
 const message = (text) => ({ type: 'item.completed', item: { type: 'agent_message', text } });
 const state = (name) => `\x1b]7501;state=${name}\x1b\\`;
 
-// Drive the next poll without waiting and distinguish an error pane that stays open from a clean exit.
+// Drive the next poll without waiting. Every pane has to end by itself, without an error sign.
 function follow(files, file, job, next = 'die "unexpected extra poll";') {
   const dir = project(files);
   writeFileSync(join(dir, 'ViewerPoll.pm'), `package ViewerPoll;
     BEGIN {
       *CORE::GLOBAL::sleep = sub ($) {
-        exit 23 if $_[0] == 60;
         ${next}
       };
     }
@@ -89,6 +88,7 @@ function follow(files, file, job, next = 'die "unexpected extra poll";') {
     cwd: dir, encoding: 'utf8', timeout: 5000,
   });
   assert.equal(result.stderr, '');
+  assert.doesNotMatch(result.stdout, /state=(?:error|blocked)/);
   return result;
 }
 
@@ -135,47 +135,36 @@ test('Antigravity prints its assembled words without repeating the result', () =
   assert.ok(result.stdout.endsWith(state('done')));
 });
 
-test('a checker prints the filed work, findings, retries and omissions', () => {
+test('a checker prints the filed work, findings, retries and omissions, and the pane closes', () => {
   const result = follow({ 'facts.json': ledger('checker', {
     ran: 'I ran the Saturday cases.', found: [{ observation: 'The last digit was lost.' }],
     tried: [{ finding: 'review-1', cases: ['broke'], reason: 'The total still shifts.' }],
     untried: [{ promise: 'P2', reason: 'The printer was offline.' }],
   }) }, 'check.output', 'job');
-  assert.equal(result.status, 23, 'the failed pane is still following');
-  for (const words of ['I ran the Saturday cases.', 'The last digit was lost.', 'The total still shifts.', 'Not tried P2. The printer was offline.']) {
-    assert.ok(result.stdout.includes(words), words);
-  }
-  assert.match(result.stdout, /\x1b\[31m✗ The last digit was lost\.\x1b\[39m/);
-  assert.ok(result.stdout.endsWith(state('error')));
-  assert.doesNotMatch(result.stdout, /state=done|Check filed/);
+  assert.equal(result.status, 0);
+  assert.ok(result.stdout.endsWith('\nI ran the Saturday cases.\n\nThe last digit was lost.\n\nreview-1: The total still shifts.\n\nNot tried P2. The printer was offline.\n' +
+    state('done')), JSON.stringify(result.stdout));
 });
 
-test('provers and witnesses report every filed outcome', () => {
-  for (const [role, outcomes, failure] of [
+test('provers and witnesses report every filed outcome, and the pane closes', () => {
+  for (const [role, outcomes, words] of [
     ['prover', [{ promise: 'P1', result: 'shown', observation: 'The note appeared.' },
-      { promise: 'P2', result: 'not_shown', observation: 'The printer was offline.' }], /P2 \(not shown\)/],
+      { promise: 'P2', result: 'not_shown', observation: 'The printer was offline.' }],
+    '\nP1 (shown). The note appeared.\n\nP2 (not shown). The printer was offline.\n'],
     ['witness', [{ promise: 'P1', moment: '0:15', observation: 'The note appeared.' },
-      { promise: 'P2', moment: 'unseen', observation: 'The printout was out of shot.' }], /P2 \(unseen\)/],
+      { promise: 'P2', moment: 'unseen', observation: 'The printout was out of shot.' }],
+    '\nP1 (0:15). The note appeared.\n\nP2 (unseen). The printout was out of shot.\n'],
   ]) {
     const result = follow({ 'facts.json': ledger(role, { outcomes }) }, 'work.output', 'job');
-    assert.equal(result.status, 23);
-    assert.match(result.stdout, /P1 .*The note appeared/);
-    assert.match(result.stdout, failure);
-    assert.ok(result.stdout.endsWith(state('error')));
+    assert.equal(result.status, 0);
+    assert.ok(result.stdout.endsWith(words + state('done')), JSON.stringify(result.stdout));
   }
-  const result = follow({ 'facts.json': ledger('prover', {
-    outcomes: [{ promise: 'P1', result: 'shown', observation: 'The note appeared.' }],
-  }) }, 'proof.output', 'job');
-  assert.equal(result.status, 0);
-  assert.match(result.stdout, /P1 \(shown\)\. The note appeared\./);
-  assert.ok(result.stdout.endsWith(state('done')));
 });
 
-test('a failed call stays red with its diagnosis before any filing', () => {
+test('a failed call says why and closes', () => {
   const result = follow({ 'calls/work.exit': '7\n', 'calls/work.reason': 'The Codex call failed.\nUsage limit.\n' }, 'calls/work.jsonl', 'job');
-  assert.equal(result.status, 23);
-  assert.match(result.stdout, /\x1b\[31m✗ The Codex call failed\.\nUsage limit\.\x1b\[39m/);
-  assert.ok(result.stdout.endsWith(state('error')));
+  assert.equal(result.status, 0);
+  assert.ok(result.stdout.endsWith('\nThe Codex call failed.\nUsage limit.\n' + state('done')));
 });
 
 test('a stopped call closes plainly', () => {
@@ -185,22 +174,26 @@ test('a stopped call closes plainly', () => {
   assert.ok(!result.stdout.includes(state('done')) && !result.stdout.includes(state('error')));
 });
 
-test('an ending without an answer stays red', () => {
-  const ended = claude([{ type: 'text', text: 'I am done.' }], 'end_turn');
+test('a worker who never filed does not outlive the run', () => {
+  const ended = claude([{ type: 'text', text: 'I was stopped.' }], 'end_turn');
+  const result = follow({ 'work.output': jsonl(ended), 'status.md': '# Status\nStep: deliver, done\n' }, 'work.output', 'job');
+  assert.equal(result.status, 0);
+  assert.ok(result.stdout.endsWith('\nI was stopped.\n\nStopped.\n'), JSON.stringify(result.stdout));
+});
+
+test('an ending without an answer closes too', () => {
   const broke = { ...claude([{ type: 'text', text: 'API Error: overloaded' }], 'stop_sequence'), isApiErrorMessage: true };
-  for (const [files, file, job, words] of [
-    [{ 'calls/work.exit': '0\n', 'calls/work.jsonl': said('I am done.'), 'calls/work.md': 'I am done.' }, 'calls/work.jsonl', 'job', 'No answer filed.'],
-    [{ 'calls/work.exit': '0\n' }, 'calls/work.jsonl', undefined, 'The call ended without a complete answer.'],
-    [{ 'work.output': jsonl(ended) }, 'work.output', 'job', 'No answer filed.'],
-    [{ 'work.output': jsonl(broke) }, 'work.output', undefined, 'API Error: overloaded'],
+  for (const [files, file, words] of [
+    [{ 'calls/work.exit': '0\n', 'calls/work.jsonl': said('I am done.'), 'calls/work.md': 'I am done.' }, 'calls/work.jsonl', 'I am done.'],
+    [{ 'work.output': jsonl(broke) }, 'work.output', 'API Error: overloaded'],
   ]) {
-    const result = follow(files, file, job, 'exit 23 if $main::polls++;');
-    assert.equal(result.status, 23, words);
-    assert.ok(result.stdout.endsWith(`\x1b[31m✗ ${words}\x1b[39m\n` + state('error')), words);
+    const result = follow(files, file, 'job');
+    assert.equal(result.status, 0, words);
+    assert.ok(result.stdout.endsWith(`\n${words}\n` + state('done')), JSON.stringify(result.stdout));
   }
 });
 
-test('a Claude worker taken up again is at work until he files', () => {
+test('a Claude worker is at work until he files, also when taken up again', () => {
   const ended = claude([{ type: 'tool_use', name: 'SubagentHandback', input: { message: 'I looked once.' } }]);
   const result = { type: 'user', message: { content: [{ type: 'tool_result', content: 'ok' }] } };
   const again = { type: 'user', message: { content: 'Look at the mending.' } };
@@ -211,7 +204,7 @@ test('a Claude worker taken up again is at work until he files', () => {
     else { rename '.kiln/facts', '.kiln/facts.json' }
   `);
   assert.equal(status, 0);
-  assert.ok(stdout.endsWith('\x1b[31m✗ No answer filed.\x1b[39m\n' + state('error') + state('working') + '\nI looked again.\n' + state('done')), JSON.stringify(stdout));
+  assert.ok(stdout.endsWith('\nI looked once.\n\nI looked again.\n' + state('done')), JSON.stringify(stdout));
 });
 
 test('Herdr opens each worker in its step and uses native story and room commands', () => {

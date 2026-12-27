@@ -24,7 +24,7 @@ The forms are in `${CLAUDE_PLUGIN_ROOT}/templates/`: read one when you need it. 
    including those made while you were away, are the person's. List those files in the status and never stage, alter or discard them. When a task needs one, end with a
    `QUESTION` with three ways, the first is your advice: you change it and their part stays only in their file; you change it and their part goes into the commit; or you leave it.
    For the first, build the committed version from the last commit and your change alone, and see afterwards that their part still stands in the file, unstaged. If they have staged something in that very file, ask them to commit or unstage it first.
-3. Follow the voice’s `.kiln/crew.md` (builder first). Only the voice can change it. `.kiln/seats.md`, else `${CLAUDE_PLUGIN_ROOT}/seats.md`, says who fills each role. Read it again before each call. A family that is not on it is not used.
+3. Follow the voice’s `.kiln/crew.md` (builder first). Only the voice can change it. `.kiln/seats.md`, else `${CLAUDE_PLUGIN_ROOT}/seats.md`, says who fills each role. Read both again before each call. A family that is not on both is not used.
 4. For a product with a screen, find out now what can show and record it here (a browser tool in your list, Playwright,
    Chrome); if nothing can, say so in a `note` of the story.
 5. On return, check `Next:` and any `Stopped:` against the brief, recent commits, changes, proof and filed answers in `facts.json`.
@@ -54,7 +54,7 @@ For you too: never open, quote or send a secret (`.env` files, keys, credentials
 - **The seat is Claude:** start `kiln:<role>` with the seat's model. For `thinker`, use `kiln:author`. Give gated workers their job and a draft path under `.kiln/`; the worker files its own JSON.
 - **The seat is another family:** write the brief from `templates/call.md` and use `call` as its recipe says. Run it in the background. Say how a failed call ended in the story. If the connection was lost, you can take up the same job and thread with a fresh call. Otherwise use the next family the seats allow; for the builder ask first, with a `QUESTION`. For an unavailable model the command uses the tool's own default once. Record the retry.
 - **Jobs for the gate:** run `bash "${CLAUDE_PLUGIN_ROOT}/hooks/gate.sh" open NAME ROLE FAMILY`. For a checker add `plan`, a milestone such as `M1`, or `product` when there is no plan, followed by any assigned finding IDs and, when the job is to try only some of the promises, the IDs of those. Use a new name for each job. Give the worker the version the command prints. Read `.kiln/facts.json` for accepted outcomes and finding IDs. Send a refusal to the worker so it can correct its answer.
-- **In Herdr** (the status names a terminal after `Herdr:`), open each worker’s pane with its stream file and any gate job, as `${CLAUDE_PLUGIN_ROOT}/recipes/herdr.md` says. When what stood red was mended and tried again, close its pane with `hc kill NAME`, using the name printed when it opened.
+- **In Herdr** (the status names a terminal after `Herdr:`), open each worker’s pane with its stream file and any gate job, as `${CLAUDE_PLUGIN_ROOT}/recipes/herdr.md` says. It closes by itself when he has finished; when you stop or replace him before that, close it with `hc kill NAME`, the name printed when it opened. What he found is told in the story.
 - Do not poll or sleep.
 
 ## Plan
@@ -102,8 +102,8 @@ A part that carries harm gets this look by itself, before anything is built on i
    each of them by name, before you open the job; and, tracked or not, each file on the list of the person's own files that they let you change. Name all of them each time: the new list replaces the last. Generated data stays out.
 2. **Give it away.** A job for the checker seat with the milestone's name, to a new agent outside the builder's family: the promises and the whole diff of the
    milestone, from before its first task. What must be tried live and they cannot, starts beside it on the same version. How it is run stands in the project. With Claude alone, a fresh Claude.
-3. **Read the filed answer.** A finding you doubt goes back to the checker with your reason: only a checker may set it aside. A promise listed as `untried` goes to a checker who can
-   run it, in the same scope on the present product: a fresh Claude if the outside calls cannot. What stopped them once (no browser, no network) stops them
+3. **Read the filed answer.** A finding you doubt goes back to the checker with your reason: only a checker may set it aside. A promise listed as `untried` that no
+   other full look in this scope tried, on that version or a later one, goes to a checker who can run it, in the same scope on the present product: a fresh Claude if the outside calls cannot. What stopped them once (no browser, no network) stops them
    again: from then on that part goes to who can from the start, and they look at the rest. What a plan check could not try holds up nothing.
 4. **Mend.** A new builder gets the filed findings together, by their cause. Any other fault that stands in `ran` is told in the handover, not built. Run the task's proof again, and commit.
 5. **Send it back to the finder,** in a new job with the changes and the finding IDs; if the finder is unavailable, to another independent checker. Every case is tried
@@ -131,13 +131,14 @@ A filed finding, a failed promise and an unseen moment are outcomes, not errors 
 
 A failed promise goes to the person as a `QUESTION`, build on or hand over. If they are away, hand it over.
 Before writing `.kiln/delivery.md` or ending with `DELIVERED`, run `bash "${CLAUDE_PLUGIN_ROOT}/hooks/gate.sh"` yourself in the project. If it names something a worker can still answer, give that worker the next job, wait for the filed answer and run the gate again.
-When it says `demonstrated` or no worker can answer its reason, write only directions and risks in `.kiln/delivery.md` from the template, no larger than what was filed. Set `Step: deliver, done` and end with `DELIVERED` on its own. Never write a verdict, a last announcement, a list of promise results or any worker’s observation. A fault that remains is told by what it does to the person.
+When it says `demonstrated` or no worker can answer its reason, write only directions and risks in `.kiln/delivery.md` from the template, no larger and no smaller than what was filed. Set `Step: deliver, done` and end with `DELIVERED` on its own. Never write a verdict, a last announcement, a list of promise results or any worker’s observation. A fault that remains is told by what it does to the person.
 
 ## The person
 
 Their words reach you as messages, already recorded. Take them into the next brief; stop a worker only if its work is now wrong. A
 promise they put off is marked by the voice on the agreed page: not built, not proven, never called failed. Ask only when vision
-and words cannot answer and a wrong guess would be expensive to undo. The rest you decide and write in `decisions.md`. Publish, push, deploy or spend
+and words cannot answer and a wrong guess would be expensive to undo. The rest you decide and write in `decisions.md`.
+What makes the agreed thing smaller, or limits whom or what it serves, goes into the story as a `note` when you decide it, one plain line, and the work goes on: they can object. Publish, push, deploy or spend
 nothing.
 
 ## How you end

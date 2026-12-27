@@ -6,8 +6,8 @@ replaces this page. GPT is reached with `recipes/codex.md`, Antigravity with `re
 |---|---|---|---|
 | facilitator | claude opus, medium | | |
 | scout | claude sonnet, medium | gpt gpt-6-luna, medium | antigravity gemini-4-hydrogen, medium |
-| skeptic | gpt gpt-6.3-astra, high | claude opus, medium | antigravity gemini-4-neon, medium |
-| thinker | antigravity gemini-4-carbon, high | gpt gpt-6.3-astra, high | claude fable, high |
+| skeptic | gpt gpt-6.3-astra, medium | claude opus, medium | antigravity gemini-4-neon, medium |
+| thinker | antigravity gemini-4-carbon, medium | gpt gpt-6.3-astra, medium | claude fable, medium |
 | author | claude opus, medium | | |
 | builder | claude opus, medium | gpt gpt-6.2-sol, medium | antigravity gemini-4-neon, medium |
 | checker | gpt gpt-6.2-sol, medium | antigravity gemini-4-neon, medium | claude opus, medium |

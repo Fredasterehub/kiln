@@ -135,5 +135,5 @@ test('what is left of a subscription is the person\'s matter: only the doctor lo
 
 test('the choice of seats holds in the room and in the build', () => {
   assert.match(agent('facilitator').body, /`\.kiln\/seats\.md`/);
-  assert.match(agent('coordinator').body.replace(/\s+/g, ' '), /[Rr]ead it again before each call/);
+  assert.match(agent('coordinator').body.replace(/\s+/g, ' '), /[Rr]ead both again before each call/);
 });

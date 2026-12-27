@@ -126,7 +126,7 @@ sub finish {
         $checked{$_} or refuse("No checker reviewed $_.");
     }
     (grep { $_->{scope} ne 'plan' } reverse @checks)[0]->{version} eq $now or refuse('The checker read a different product version.');
-    check_attempts($page, $now, \@checks, \@active);
+    check_attempts($page, \@checks, \@active);
     my $open = open_findings($facts);
     for (sort keys %$open) { refuse("The finding $_ still needs an answer.") }
     my @notes;
@@ -170,7 +170,7 @@ sub finish {
 }
 
 sub check_attempts {
-    my ($page, $now, $checks, $active) = @_;
+    my ($page, $checks, $active) = @_;
     my (%covered, %missed, %tried);
     my %carried;
     for my $check (@$checks) {
@@ -184,20 +184,22 @@ sub check_attempts {
         next if $replay;
         my %opened = map { $_ => 1 } @{$check->{promises} // []};
         my %omitted = map { $_->{promise} => $_->{reason} } @{$check->{answer}{untried}};
+        my $version = $check->{version};
         for my $id (@$active) {
             # Old jobs keep explicit omissions, but cannot establish which promises they tried.
             next unless $opened{$id} || !exists $check->{promises};
             if (exists $omitted{$id}) {
-                $missed{$scope}{$id} = $omitted{$id};
+                $missed{$scope}{$id} = $omitted{$id} unless $tried{$scope}{$id}{$version};
             } elsif ($opened{$id}) {
                 $covered{$id} = 1;
-                $tried{$scope}{$id} = 1 if $check->{version} eq $now;
+                # Filing checks the version. In ledger order a try answers earlier omissions.
+                $tried{$scope}{$id}{$version} = 1;
+                delete $missed{$scope}{$id};
             }
         }
     }
     for my $scope (sort keys %missed) {
         for my $id (sort keys %{$missed{$scope}}) {
-            next if $tried{$scope}{$id};
             refuse("A checker still needs to try $id in $scope on this version. $missed{$scope}{$id}");
         }
     }
