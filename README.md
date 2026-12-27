@@ -136,8 +136,17 @@ Nothing gets published, pushed or bought without your yes.
 
 <p align="center"><strong>Half an idea in. Working software out.</strong></p>
 
-<p align="center"><img src="docs/run.svg" alt="Someone asks Kiln for an app that makes them take breaks. Mario builds it, Luigi and Antigravity find the snooze buttons, Karen tries it and does not answer: she is on a break." width="100%"></p>
-<p align="center"><sub>Shown in Herdr. In a plain terminal it is the same Kiln, without the tabs.</sub></p>
+<details open>
+<summary><strong>&nbsp;In Claude Code</strong> &nbsp;<sub>all you need</sub></summary>
+<br>
+<p align="center"><img src="docs/run-claude-code.svg" alt="Someone asks Kiln for an app that makes them take breaks. Mario builds it, Luigi and Antigravity find the snooze buttons, Karen tries it and does not answer: she is on a break." width="100%"></p>
+</details>
+
+<details>
+<summary><strong>&nbsp;In Herdr</strong> &nbsp;<sub>the same run, and you watch everybody work</sub></summary>
+<br>
+<p align="center"><img src="docs/run-herdr.svg" alt="Someone asks Kiln for an app that makes them take breaks. Mario builds it, Luigi and Antigravity find the snooze buttons, Karen tries it and does not answer: she is on a break. Every helper has a pane of his own." width="100%"></p>
+</details>
 
 **You talk.** Half an idea will do.<br>
 **You agree.** One page, in your words. That page is the deal.<br>
