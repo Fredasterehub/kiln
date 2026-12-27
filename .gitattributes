@@ -2,3 +2,7 @@
 *.sh text eol=lf
 # GitHub takes some of them for Prolog.
 *.pl linguist-language=Perl
+# The language bar shows what is installed: the pages and the scripts, not our tests.
+plugins/kiln/**/*.md linguist-detectable
+tests/** linguist-detectable=false
+plugins/kiln/tests/** linguist-detectable=false
